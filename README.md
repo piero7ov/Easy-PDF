@@ -109,20 +109,6 @@ easy-pdf/
   * Estos archivos **no se borran automáticamente**, para que tú puedas revisarlos si quieres directamente en la carpeta.
   * El nombre interno suele incluir un `uuid` (ej: `unido_XXXXX.pdf`), aunque el nombre que se descarga en el navegador sea más amigable (`unido.pdf`, `documento_convertido.docx`, etc.).
 
-### 🧾 Sugerencia para `.gitignore`
-
-Si no quieres subir archivos generados a GitHub, puedes añadir un `.gitignore` como:
-
-```gitignore
-uploads/
-outputs/
-venv/
-*.pyc
-__pycache__/
-```
-
-Y si quieres que las carpetas existan en el repo pero vacías, puedes añadir un archivo vacío `.gitkeep` dentro de `uploads/` y `outputs/`.
-
 ---
 
 ## 📦 Instalación (Windows)
