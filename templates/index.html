@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <title>Easy PDF | Pierodev</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="app-brand">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Easy PDF | Pierodev" class="app-logo">
+
+        <div class="app-title-group">
+          <h1>Easy PDF | Pierodev</h1>
+          <p class="subtitle">Herramientas sencillas para trabajar con tus documentos</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Unir PDF -->
+      <article id="unirpdf" class="card">
+        <div class="card-header">
+          <h3>Unir PDF</h3>
+          <p>Selecciona varios archivos PDF y te devolvemos uno solo con todos unidos.</p>
+        </div>
+        <form class="card-form" action="{{ url_for('unir_pdf') }}" method="post" enctype="multipart/form-data">
+          <label class="field-label">
+            Selecciona uno o más PDF
+            <input type="file" name="pdfs" multiple required accept="application/pdf">
+          </label>
+          <button type="submit" class="btn primary">Unir PDF</button>
+        </form>
+      </article>
+
+      <!-- Separar PDF -->
+      <article id="separarpdf" class="card">
+        <div class="card-header">
+          <h3>Separar PDF</h3>
+          <p>Sube un PDF y te devolvemos un archivo ZIP con un PDF por cada página.</p>
+        </div>
+        <form class="card-form" action="{{ url_for('separar_pdf') }}" method="post" enctype="multipart/form-data">
+          <label class="field-label">
+            Selecciona un PDF
+            <input type="file" name="pdf" required accept="application/pdf">
+          </label>
+          <button type="submit" class="btn secondary">Separar PDF</button>
+        </form>
+      </article>
+
+      <!-- Word / ODT a PDF -->
+      <article id="convertir" class="card">
+        <div class="card-header">
+          <h3>Word / ODT a PDF</h3>
+          <p>Convierte documentos .doc, .docx o .odt a PDF listo para compartir.</p>
+        </div>
+        <form class="card-form" action="{{ url_for('convertir_a_pdf') }}" method="post" enctype="multipart/form-data">
+          <label class="field-label">
+            Selecciona un documento
+            <input type="file" name="documento" required accept=".doc,.docx,.odt">
+          </label>
+          <button type="submit" class="btn primary">Convertir a PDF</button>
+        </form>
+      </article>
+
+      <!-- Extraer páginas de un PDF -->
+      <article id="extraer" class="card">
+        <div class="card-header">
+          <h3>Extraer páginas</h3>
+          <p>Indica un rango (por ejemplo 1-3,5,8-10) y creamos un PDF solo con esas páginas.</p>
+        </div>
+        <form class="card-form" action="{{ url_for('extraer_paginas') }}" method="post" enctype="multipart/form-data">
+          <label class="field-label">
+            Selecciona un PDF
+            <input type="file" name="pdf" required accept="application/pdf">
+          </label>
+          <label class="field-label">
+            Páginas a extraer
+            <input type="text" name="rangos" placeholder="Ej: 1-3,5,8-10">
+          </label>
+          <button type="submit" class="btn secondary">Extraer páginas</button>
+        </form>
+      </article>
+
+      <!-- Imágenes a PDF -->
+      <article id="imagenespdf" class="card">
+        <div class="card-header">
+          <h3>Imágenes a PDF</h3>
+          <p>Selecciona una o varias imágenes JPG o PNG y las unimos en un solo PDF.</p>
+        </div>
+        <form class="card-form" action="{{ url_for('imagenes_a_pdf') }}" method="post" enctype="multipart/form-data">
+          <label class="field-label">
+            Selecciona una o varias imágenes
+            <input type="file" name="imagenes" multiple required accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+          </label>
+          <button type="submit" class="btn primary">Imágenes a PDF</button>
+        </form>
+      </article>
+
+      <!-- PDF a Word / ODT -->
+      <article id="pdfaword" class="card">
+        <div class="card-header">
+          <h3>PDF a Word / ODT</h3>
+          <p>Convierte tu PDF a un documento editable (.docx o .odt).</p>
+        </div>
+        <form class="card-form" action="{{ url_for('pdf_a_documento') }}" method="post" enctype="multipart/form-data">
+          <label class="field-label">
+            Selecciona un PDF
+            <input type="file" name="pdf" required accept="application/pdf">
+          </label>
+
+          <label class="field-label">
+            Formato de salida
+            <select name="formato">
+              <option value="docx">Word (.docx)</option>
+              <option value="odt">ODT (.odt)</option>
+            </select>
+          </label>
+
+          <button type="submit" class="btn secondary">Convertir PDF</button>
+        </form>
+      </article>
+    </main>
+
+    <footer class="app-footer">
+      <small>Ejercicio LM – Conversión y adaptación de documentos</small>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='comportamiento.js') }}"></script>
+</body>
+
+</html>

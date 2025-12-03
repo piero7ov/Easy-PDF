@@ -1,0 +1,327 @@
+/* ===========================
+   Base y variables
+   =========================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-body: #050816;
+  --bg-surface: #020617;
+  --bg-card: rgba(15, 23, 42, 0.92);
+
+  /* Naranja Pierodev */
+  --accent: #f97316;
+  --accent-2: #fb923c;
+  --accent-soft: rgba(249, 115, 22, 0.18);
+
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+  --border-subtle: rgba(148, 163, 184, 0.3);
+  --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.65);
+
+  --radius-lg: 1.1rem;
+  --radius-full: 999px;
+  --transition-fast: 0.18s ease-out;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at top left, rgba(249, 115, 22, 0.16), transparent 60%),
+    radial-gradient(circle at bottom right, rgba(234, 179, 8, 0.12), transparent 55%),
+    var(--bg-body);
+}
+
+/* ===========================
+   Layout principal
+   =========================== */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 1.5rem;
+}
+
+.app-header,
+.app-footer {
+  text-align: center;
+}
+
+/* Contenedor logo + título */
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Logo negro, sin fondo extra */
+.app-logo {
+  width: 72px;
+  height: auto;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.app-title-group {
+  text-align: left;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  letter-spacing: 0.04em;
+  background: linear-gradient(120deg, var(--accent), #fed7aa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin-top: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.app-main {
+  margin: 2.5rem auto;
+  width: 100%;
+  max-width: 1040px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.8rem;
+}
+
+/* ===========================
+   Tarjetas de herramienta
+   =========================== */
+.card {
+  position: relative;
+  background: linear-gradient(145deg, var(--bg-card), rgba(15, 23, 42, 0.96));
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  padding: 1.5rem 1.6rem 1.7rem;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transform-origin: center;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+  cursor: pointer;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  opacity: 0;
+  background: radial-gradient(circle at top, var(--accent-soft), transparent 70%);
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: rgba(249, 115, 22, 0.65);
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), var(--bg-card));
+}
+
+.card:hover::before {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Para que el formulario no tenga cursor de mano dentro */
+.card form {
+  cursor: default;
+}
+
+.card-header h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+}
+
+.card-header p {
+  margin: 0 0 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ===========================
+   Formularios dentro de tarjeta
+   =========================== */
+.card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* Inputs de archivo */
+input[type="file"] {
+  font-size: 0.86rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background-color: rgba(15, 23, 42, 0.85);
+  color: var(--text-main);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+input[type="file"]:hover {
+  border-color: rgba(249, 115, 22, 0.85);
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.5);
+}
+
+/* Inputs de texto / password / select (rangos, formato, etc.) */
+input[type="text"],
+input[type="password"],
+select {
+  font-size: 0.9rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background-color: rgba(15, 23, 42, 0.85);
+  color: var(--text-main);
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+input[type="text"]::placeholder,
+input[type="password"]::placeholder {
+  color: rgba(148, 163, 184, 0.8);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus {
+  border-color: rgba(249, 115, 22, 0.95);
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.65);
+  background-color: rgba(15, 23, 42, 0.98);
+}
+
+select {
+  cursor: pointer;
+}
+
+/* ===========================
+   Botones
+   =========================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: var(--radius-full);
+  padding: 0.55rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: rgba(180, 83, 9, 0.95);
+  color: #111827;
+  box-shadow: 0 12px 26px rgba(249, 115, 22, 0.4);
+}
+
+.btn.secondary {
+  background: transparent;
+  border-color: rgba(148, 163, 184, 0.9);
+  color: var(--text-main);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.75);
+}
+
+.btn.secondary:hover {
+  border-color: rgba(249, 115, 22, 0.95);
+  background: radial-gradient(circle at top, rgba(249, 115, 22, 0.12), transparent 70%);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+}
+
+/* ===========================
+   Footer
+   =========================== */
+.app-footer {
+  margin-top: auto;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* ===========================
+   Responsivo
+   =========================== */
+@media (max-width: 600px) {
+  .app {
+    padding: 1.8rem 1.2rem;
+  }
+
+  .app-brand {
+    flex-direction: column;
+  }
+
+  .app-title-group {
+    text-align: center;
+  }
+
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .app-logo {
+    width: 60px;
+  }
+
+  .app-main {
+    margin: 2rem auto;
+  }
+}
